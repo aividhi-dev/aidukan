@@ -63,4 +63,4 @@ function handle(t){t=t.trim();if(!t)return;say(t,'u');
 function refresh(){sN.textContent=orders.length;sT.textContent='₹'+orders.reduce((a,o)=>a+o.price,0);sE.textContent=orders.filter(o=>o.egg==='बिना अंडे वाला').length;
  tbl.innerHTML=orders.length?'<table><tr><th>पर्ची</th><th>केक</th><th>केक पर लिखना</th><th>तारीख़</th><th>ग्राहक</th><th>दाम</th></tr>'+orders.map(o=>'<tr><td>'+o.id+'</td><td>'+o.fl+'<br>'+o.wt+'<br>'+(o.egg==='बिना अंडे वाला'?'<span class="tag">बिना अंडे</span>':'अंडे वाला')+'</td><td>'+o.msg+'</td><td>'+o.dt+'</td><td>'+o.name+'<br>'+o.phone+'</td><td>₹'+o.price+'</td></tr>').join('')+'</table>':'<div class="empty">अभी कोई ऑर्डर नहीं</div>';}
 rs.onclick=reset;reset();
-</script></body></html>
+</script><script src="../demo-bar.js"></script></body></html>

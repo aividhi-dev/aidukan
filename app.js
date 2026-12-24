@@ -8,3 +8,7 @@ const mm=document.getElementById('mm'),bgb=document.getElementById('bg');
 if(mm&&bgb){bgb.onclick=()=>{mm.classList.toggle('o');bgb.textContent=mm.classList.contains('o')?'✕':'☰'};mm.querySelectorAll('a').forEach(a=>a.onclick=()=>{mm.classList.remove('o');bgb.textContent='☰'});}
 function spot(root){(root||document).querySelectorAll('.gc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}))}
 spot();
+/* दूसरे पन्ने से #हिस्से पर आने पर सीधे वहीं पहुँचाना (फ़ॉन्ट और एनिमेशन लोड होने के बाद) */
+if(location.hash.length>1){let moved=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
+const jump=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&!moved)t.scrollIntoView({behavior:'instant'});};
+addEventListener('load',()=>{jump();setTimeout(jump,400);document.fonts&&document.fonts.ready.then(jump);});}

@@ -66,4 +66,4 @@ function refresh(){sB.textContent=bk.filter(b=>!b.wait).length;sW.textContent=bk
  gr.innerHTML='<div style="font-size:12px;color:#6b6358;margin-bottom:4px">ख़ाली टेबल (हर समय पर कुल 3)</div><table class="grid"><tr><th></th>'+SLOTS.map(s=>'<th>'+s+'</th>').join('')+'</tr>'+DAYS.map(d=>'<tr><th>'+d+'</th>'+SLOTS.map(s=>{const c=cap[d+'|'+s];return '<td class="c'+Math.min(c,2)+'">'+(c?c:'फुल')+'</td>';}).join('')+'</tr>').join('')+'</table>';
  tbl.innerHTML=bk.length?'<table><tr><th>नंबर</th><th>नाम</th><th>फ़ोन</th><th>लोग</th><th>दिन, समय</th><th>जगह</th><th></th></tr>'+bk.map(b=>'<tr><td>'+b.id+'</td><td>'+b.name+'</td><td>'+b.phone+'</td><td>'+b.size+'</td><td>'+b.day+', '+b.slot+'</td><td>'+b.area+'</td><td><span class="tag'+(b.wait?' w':'')+'">'+(b.wait?'वेटिंग':'पक्की')+'</span></td></tr>').join('')+'</table>':'<div class="empty">अभी कोई बुकिंग नहीं</div>';}
 rs.onclick=reset;reset();
-</script></body></html>
+</script><script src="../demo-bar.js"></script></body></html>
